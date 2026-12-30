@@ -1,0 +1,30 @@
+// Shared helpers. The Sarvam key stays on the server.
+const BASE=process.env.SARVAM_BASE||'https://api.sarvam.ai';
+export const json=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{'content-type':'application/json','cache-control':'no-store'}});
+
+export async function sarvam(path,body,form){
+  if(!process.env.SARVAM_API_KEY) throw Object.assign(new Error('SARVAM_API_KEY is not set in Vercel'),{status:503});
+  const r=await fetch(BASE+path,{method:'POST',signal:AbortSignal.timeout(57000),
+    headers:{'api-subscription-key':process.env.SARVAM_API_KEY,...(form?{}:{'content-type':'application/json'})},
+    body:form||JSON.stringify(body)});
+  if(!r.ok){console.error(path,r.status,(await r.text()).slice(0,400));throw Object.assign(new Error(r.status===403||r.status===401?'Sarvam did not accept the API key':r.status===429?'Sarvam is out of credits or busy':r.status===400||r.status===422?'Sarvam rejected the request (check the voice name)':'Sarvam returned '+r.status),{status:502});}
+  return r.json();
+}
+
+// A light brake on misuse: per visitor, per day, per server instance.
+// It resets when Vercel recycles the instance, so also keep Sarvam auto top-up OFF.
+const seen=new Map(), LIMIT=+process.env.DAILY_LIMIT||1000;
+export function guard(req){
+  const o=req.headers.get('origin'),h=req.headers.get('x-forwarded-host')||req.headers.get('host');
+  if(o){let host='';try{host=new URL(o).host}catch{} if(host!==h) return json({error:'not allowed'},403);}
+  const k=(req.headers.get('x-forwarded-for')||'local').split(',')[0]+new Date().toISOString().slice(0,10);
+  const n=(seen.get(k)||0)+1; if(seen.size>5000) seen.clear(); seen.set(k,n);
+  return n>LIMIT?json({error:'daily limit reached'},429):null;
+}
+export const fail=e=>json({error:e.message},e.status||500);
+
+export async function voice(text,lang,speaker,pace){
+  const sa=lang==='sa',v3=!speaker.includes('_');
+  const r=await sarvam('/text-to-speech',{text,language_code:sa?'hi-IN':lang,model:v3?'bulbul:v3':'bulbul:v4-flash',speaker,pace:sa?0.8:pace,output_audio_codec:'mp3'});
+  return Buffer.from(r.audios[0],'base64');
+}
