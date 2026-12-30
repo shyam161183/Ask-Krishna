@@ -10,7 +10,7 @@ Ask Krishna: tell him a problem by voice or text and hear an answer from the Git
 5. Open the link in Safari on your iPhone, allow the mic, then Share, Add to Home Screen.
 
 ## The voice
-Krishna has one voice, Ratan late night at natural pace, for replies and verses. It is set in one line, `VOICE`, in `guide.js`. The sliders icon in the app opens reply language, text only, and usage.
+Krishna has one voice, Ratan late night at natural pace, for replies and verses. It is set in one line, `VOICE`, in `guide.js`. Visitors see no settings. Open the site with `#owner` at the end of the address to show the sliders icon: reply language, text only, and usage for that device.
 
 ## Languages
 Leave "Krishna replies in" on "The language I speak" and Krishna replies in whatever you speak: Telugu, Hindi, English, Kannada or Tamil. You can switch mid-conversation.

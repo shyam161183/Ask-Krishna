@@ -20,8 +20,9 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0
 #stage{position:relative;clip-path:inset(-60px -300px 0)}#face{position:absolute;inset:calc(env(safe-area-inset-top) + 8px) 0 0}#face svg{width:100%;height:100%;display:block;overflow:visible}
 #stage::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(#06303500,#063035);pointer-events:none}
 #top{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;display:flex;align-items:center;justify-content:space-between;padding:4px 8px 0 20px}
+#fresh{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;background:#0f4a50cc;font-size:15px;font-weight:500}
 </style></head><body>
-<div id="app"><section id="stage" aria-label="Sri Krishna"><div id="face"></div><header id="top"><h1>Sannidhi</h1><div style="display:flex"><button class="ic" id="fresh" hidden aria-label="Start a new conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" id="gear" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div></header></section>
+<div id="app"><section id="stage" aria-label="Sri Krishna"><div id="face"></div><header id="top"><h1>Sannidhi</h1><div style="display:flex;align-items:center;gap:4px;padding-right:8px"><button id="fresh" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-3.800 15.050L4 20l1-4A8 8 0 0 1 12 4z"/><path d="M12 9v6M9 12h6"/></svg>New chat</button><button class="ic" id="gear" hidden aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div></header></section>
 <style>
 #log{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 22px 18px;position:relative}
 #hello{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}#hello>p{max-width:34ch;text-wrap:balance;color:var(--soft)}
@@ -144,7 +145,9 @@ async function dictate(auto){const d=cap.dictation;if(!d)throw new Error('In thi
   await new Promise(res=>{dEnd=res;if(auto){const t0=Date.now(),t=setInterval(()=>{const n=Date.now();if(n-dLast>(dFinal||$('q').value?2200:12000)||n-t0>298000){clearInterval(t);stopRec?.()}},200)}});
   dEnd=null;stopRec=null;const t=$('q').value.trim();$('q').value='';return t}
 /* ---------- the conversation ---------- */
-let byVoice=store.get('byVoice',true),want=store.get('lang2','auto'),busy=false,talking=false,care=false;const msgs=[];
+// Settings show only at the site address with #owner on the end. Everyone else gets the defaults.
+const owner=location.hash==='#owner';$('gear').hidden=!owner;addEventListener('hashchange',()=>location.reload());
+let byVoice=owner?store.get('byVoice',true):true,want=owner?store.get('lang2','auto'):'auto',busy=false,talking=false,care=false;const msgs=[];
 for(const t of ['My hard work goes unnoticed','నా పిల్లల భవిష్యత్తు గురించి ఆందోళనగా ఉంది','पिताजी से कड़वी बात कह दी, अब पछतावा है'])$('chips').append(Object.assign(el('button','',t),{onclick:()=>ask(t)}));
 const limit='Today\'s limit is reached. Please come back tomorrow.';
 const micFault=e=>status(e.name==='NotAllowedError'||e.code==='not_granted'?'The mic is blocked. Allow it for this site in your browser settings, or tap Type.':e.message?.startsWith('In this')?e.message:e.message==='daily limit reached'?limit:/Sarvam|SARVAM/.test(e.message)?e.message+'.':'The recording did not go through. Please try again.');
