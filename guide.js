@@ -58,9 +58,6 @@ export function finish(raw,want,care,guess='en'){
 }
 
 
-// Krishna's voices, male only. The app offers these and the server accepts nothing else.
-// Ids with an underscore are Bulbul v4 Flash, plain names are Bulbul v3.
-export const VOICES={mani_hi_devotional:'Mani, devotional',nachiket_hi_devotional:'Nachiket, devotional',shubh_enhi_companion:'Shubh, warm',shubh:'Shubh, classic',anand_hi_documentary:'Anand, narrator',ratan_hi_latenight:'Ratan, late night',tarun_te_narration:'Tarun, Telugu narrator'};
-export const VERSE_VOICES={ishita_hi_devotional:'Ishita, devotional',roopa_hi_narration:'Roopa, narrator'};
-export const okVoice=v=>typeof v==='string'&&(Object.hasOwn(VOICES,v)||Object.hasOwn(VERSE_VOICES,v));
-export const SAMPLE={en:'Come, sit with me for a moment. Tell me what is weighing on your heart, and we will look at it together.',hi:'आओ, थोड़ी देर मेरे पास बैठो। मन पर जो बोझ है वह मुझे बताओ, हम मिलकर उसे देखेंगे।',te:'రా, కాసేపు నా దగ్గర కూర్చో. నీ మనసులో ఉన్న బరువు నాకు చెప్పు, మనం కలిసి చూద్దాం.',kn:'ಬಾ, ಸ್ವಲ್ಪ ಹೊತ್ತು ನನ್ನ ಬಳಿ ಕುಳಿತುಕೋ. ನಿನ್ನ ಮನಸ್ಸಿನ ಭಾರವನ್ನು ನನಗೆ ಹೇಳು, ನಾವು ಸೇರಿ ನೋಡೋಣ.',ta:'வா, சிறிது நேரம் என் அருகில் உட்கார். உன் மனதில் இருக்கும் பாரத்தைச் சொல், நாம் சேர்ந்து பார்ப்போம்.'};
+// Krishna's one voice, for replies and verses, in every language. Any id from Sarvam's Bulbul v4 Flash list works.
+// After changing it, raise V near the top of the script in index.html.
+export const VOICE='ratan_hi_latenight',PACE=1,VERSE_PACE=.9;

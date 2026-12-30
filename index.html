@@ -21,7 +21,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0
 #stage::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(#06303500,#063035);pointer-events:none}
 #top{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;display:flex;align-items:center;justify-content:space-between;padding:4px 8px 0 20px}
 </style></head><body>
-<div id="app"><section id="stage" aria-label="Sri Krishna"><div id="face"></div><header id="top"><h1>Sannidhi</h1><div style="display:flex"><button class="ic" id="fresh" hidden aria-label="Start a new conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" id="gear" aria-label="Voice and settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div></header></section>
+<div id="app"><section id="stage" aria-label="Sri Krishna"><div id="face"></div><header id="top"><h1>Sannidhi</h1><div style="display:flex"><button class="ic" id="fresh" hidden aria-label="Start a new conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" id="gear" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div></header></section>
 <style>
 #log{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 22px 18px;position:relative}
 #hello{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}#hello>p{max-width:34ch;text-wrap:balance;color:var(--soft)}
@@ -53,17 +53,15 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0
 <style>
 dialog{color:var(--ink);background:var(--bg);border:0;padding:10px 22px max(22px,env(safe-area-inset-bottom));width:100%;max-width:620px;max-height:88%;margin:auto auto 0;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}dialog::backdrop{background:#021518b8}dialog[open]{animation:up .25s}@keyframes up{from{transform:translateY(40px);opacity:0}}
 dialog header{display:flex;justify-content:space-between;align-items:center}dialog h2{font-size:23px}dialog h3{font-size:16px;font-weight:500;color:var(--soft);margin:20px 0 8px}
-.pick{display:grid;gap:8px}.pick label{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 6px 6px 16px;border-radius:16px;background:var(--lift);cursor:pointer}.pick input,.seg input{position:absolute;opacity:0}.pick label:has(:checked){box-shadow:inset 0 0 0 2px var(--gold)}.pick label:has(:focus-visible),.seg label:has(:focus-visible){outline:2px solid var(--ink)}.pick span{flex:1;line-height:1.300}.pick button{width:44px;height:44px;border-radius:50%;color:var(--gold);display:grid;place-items:center}
-.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{flex:1 1 auto;text-align:center;min-height:46px;padding:10px 14px;border-radius:24px;background:var(--lift);cursor:pointer;font-size:16px;line-height:1.500}.seg label:has(:checked){background:var(--gold);color:var(--deep);font-weight:500}
+.seg input{position:absolute;opacity:0}.seg label:has(:focus-visible){outline:2px solid var(--ink)}.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{flex:1 1 auto;text-align:center;min-height:46px;padding:10px 14px;border-radius:24px;background:var(--lift);cursor:pointer;font-size:16px;line-height:1.500}.seg label:has(:checked){background:var(--gold);color:var(--deep);font-weight:500}
 </style>
 <dialog id="set" aria-labelledby="sett"><header><h2 id="sett">Settings</h2><button class="ic" id="close" aria-label="Close settings"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-<h3 style="margin-top:6px">Krishna's voice</h3><div class="pick" id="vs"></div><p id="vmsg" class="small" role="status" style="margin-top:8px"></p>
-<h3>Hear the samples in</h3><div class="seg" id="vl"></div><h3>Pace</h3><div class="seg" id="vp"></div><h3>Verses recited by</h3><div class="seg" id="vv"></div><h3>Krishna replies in</h3><div class="seg" id="lang"></div><h3>Reply as</h3><div class="seg" id="as"></div><h3>Usage</h3><p id="use" class="small"></p></dialog>
+<h3>Krishna replies in</h3><div class="seg" id="lang"></div><h3>Reply as</h3><div class="seg" id="as"></div><h3>Usage</h3><p id="use" class="small"></p></dialog>
 <script type="module">
 import {VERSES} from './content.js';
-import {LANGS,VOICES,VERSE_VOICES,SAMPLE,systemPrompt,finish,looksRisky,CARE,guessLang} from './guide.js';
+import {LANGS,systemPrompt,finish,looksRisky,CARE,guessLang} from './guide.js';
 import {mount,lipTrack,guessLips} from './krishna.js';
-const V=2; // raise this after changing a verse or a voice, so old audio is not reused
+const V=3; // raise this after changing a verse or a voice, so old audio is not reused
 const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sannidhi.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sannidhi.'+k,JSON.stringify(v))}catch{}}};
@@ -86,25 +84,24 @@ addEventListener('click',()=>{if(unlocked)return;unlocked=true;try{audio()}catch
 let run=0,ender=null;
 function hush(){run++;player.pause();try{speechSynthesis.cancel()}catch{}cap.tts?.stop?.();ender?.();ender=null;calmFace()}
 const calmFace=()=>{face.lips(null);face.mode('idle');awake(false);if($('mic').dataset.s==='speak')mic('idle')};
-const vo=Object.assign({id:'mani_hi_devotional',verse:'ishita_hi_devotional',pace:.9},store.get('voice3',{}));if(!Object.hasOwn(VOICES,vo.id))vo.id='mani_hi_devotional';if(vo.verse!=='same'&&!Object.hasOwn(VERSE_VOICES,vo.verse))vo.verse='same';
 const today=()=>new Date().toLocaleDateString('en-CA');
 const use=(k,n)=>{const u=store.get('usage',{}),d=u[today()]??={};d[k]=(d[k]||0)+n;store.set('usage',u);drawUse()};
 const rupees=d=>(d.v4||0)*.002+(d.v3||0)*.003+(d.sec||0)*.49/60;
 function drawUse(){const u=store.get('usage',{}),d=u[today()]||{},all=Object.values(u).reduce((s,x)=>s+rupees(x),0),c=(d.v4||0)+(d.v3||0);$('use').textContent=hosted?`Today: ${c.toLocaleString('en-IN')} characters spoken, ${Math.round((d.sec||0)/6)/10} min listened, ${(d.tok||0).toLocaleString('en-IN')} AI tokens. Voice and listening: about \u20b9${rupees(d).toFixed(2)} today, \u20b9${all.toFixed(2)} in total on this device.`:'Usage appears here once the app is live with your Sarvam key.'}
 const kept=new Map();
-async function clip({k,text,lang}){const id=k&&vo.verse!=='same'?vo.verse:vo.id,key=k&&k+id;if(kept.has(key))return kept.get(key);
-  const r=k?await fetch(`/api/speak?k=${k}&s=${id}&v=${V}`):await fetch('/api/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,lang,speaker:id,pace:vo.pace})});
+async function clip({k,text,lang}){if(kept.has(k))return kept.get(k);
+  const r=k?await fetch(`/api/speak?k=${k}&v=${V}`):await fetch('/api/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,lang})});
   if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'the voice did not respond');
-  if(r.headers.get('x-vercel-cache')!=='HIT')use(id.includes('_')?'v4':'v3',text.length);
+  if(r.headers.get('x-vercel-cache')!=='HIT')use('v4',text.length);
   const b=await r.arrayBuffer(),url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));let lips=guessLips();try{lips=lipTrack(await audio().decodeAudioData(b.slice(0)))}catch{}
-  const c={url,lips,keep:!!k};if(k)kept.set(key,c);return c}
+  const c={url,lips,keep:!!k};if(k)kept.set(k,c);return c}
 // Cuts a long reply at sentence ends. The first piece is short, so the voice starts sooner.
 function pieces(t){const out=[];let cur='';for(const s of t.match(/[^.!?।॥\n]+(?:[.!?।॥]+["'”’]?\s*|\n+|$)|\n+/g)||[t]){if(cur.trim()&&(cur+s).length>(out.length?420:170)){out.push(cur);cur=''}cur+=s;while(cur.length>2000){out.push(cur.slice(0,2000));cur=cur.slice(2000)}}if(cur.trim())out.push(cur);return out}
 let voiceErr='';
-// Speaks a verse ({k,text}) or any text ({text,lang}). When someone else recites the verse, Krishna closes his eyes and listens.
+// Speaks a verse ({k,text}) or any text ({text,lang}).
 async function say({k,text,lang='sa',parts,onPart}){
-  hush();voiceErr='';session('playback');const me=run,ok=()=>me===run,list=k?[text]:parts||pieces(text),other=k&&vo.verse!=='same';let played=false;
-  const talkOn=l=>{face.mode(other?'thinking':'speaking');face.lips(other?null:l);mic('speak');awake(true)};
+  hush();voiceErr='';session('playback');const me=run,ok=()=>me===run,list=k?[text]:parts||pieces(text);let played=false;
+  const talkOn=l=>{face.mode('speaking');face.lips(l);mic('speak');awake(true)};
   if(hosted) try{
     const get=t=>{const p=clip({k,text:t,lang});p.catch(()=>{});return p};let next=get(list[0]);
     for(let i=0;i<list.length;i++){const c=await next;if(!ok())return false;next=i+1<list.length?get(list[i+1]):null;
@@ -181,13 +178,9 @@ async function ask(t){if(busy)return;busy=true;hush();$('hello').hidden=true;$('
   }catch(e){busy=false;mic('idle');face.mode('idle');msgs.pop();endTalk();status();box.append(el('p','',e.message==='daily limit reached'?limit:'I could not answer just now'+(hosted?' ('+e.message+')':'')+'. Tap Type to send your words again.'));if(!$('q').value)$('q').value=t}}
 /* ---------- settings ---------- */
 function seg(id,opts,val,on){for(const [v,l] of opts){const x=el('label','',l),i=el('input');i.type='radio';i.name=id;i.value=v;i.id=id+'-'+v;i.checked=String(v)===String(val);i.onchange=()=>on(v);x.append(i);$(id).append(x)}}
-const saveVo=()=>store.set('voice3',vo);let tryIn=store.get('tryIn','te');
-for(const id in VOICES){const x=el('label'),i=el('input'),b=el('button');i.type='radio';i.name='vs';i.id='vs-'+id;i.checked=id===vo.id;i.onchange=()=>{vo.id=id;saveVo()};b.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>';b.setAttribute('aria-label','Hear '+VOICES[id]);b.onclick=async e=>{e.preventDefault();i.checked=true;vo.id=id;saveVo();$('vmsg').textContent=hosted?'Asking Sarvam...':'This preview plays a stand-in voice. Sarvam voices play in the live app.';await say({text:SAMPLE[tryIn],lang:tryIn,onPart:()=>{if(hosted)$('vmsg').textContent=''}});if(voiceErr)$('vmsg').textContent='No voice: '+voiceErr+'.'};x.append(i,el('span','',VOICES[id]),b);$('vs').append(x)}
 const names=Object.entries(LANGS).map(([k,v])=>[k,v[0]]);
-seg('vl',names,tryIn,v=>{tryIn=v;store.set('tryIn',v)});seg('vp',[[.8,'Slow'],[.9,'Calm'],[1,'Natural']],vo.pace,v=>{vo.pace=v;saveVo()});
-seg('vv',[...Object.entries(VERSE_VOICES),['same','Krishna himself']],vo.verse,v=>{vo.verse=v;saveVo()});
 seg('lang',[['auto','The language I speak'],...names],want,v=>{want=v;store.set('lang2',v)});seg('as',[['true','Voice and text'],['false','Text only']],byVoice,v=>{byVoice=v==='true';store.set('byVoice',byVoice)});
-$('gear').onclick=()=>{endTalk();dropRec();if(!busy)hush();drawUse();$('vmsg').textContent='';$('set').showModal()};$('close').onclick=()=>$('set').close();$('set').addEventListener('close',()=>{if(!busy)hush()});$('set').onclick=e=>{if(e.target===$('set'))$('set').close()};
+$('gear').onclick=()=>{endTalk();dropRec();if(!busy)hush();drawUse();$('set').showModal()};$('close').onclick=()=>$('set').close();$('set').addEventListener('close',()=>{if(!busy)hush()});$('set').onclick=e=>{if(e.target===$('set'))$('set').close()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){endTalk();dropRec()}});
 if(hosted){for(const [r,h] of [['manifest','/manifest.webmanifest'],['apple-touch-icon','/icon.png']]){const l=el('link');l.rel=r;l.href=h;document.head.append(l)}}
 </script></body></html>

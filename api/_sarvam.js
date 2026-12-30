@@ -1,3 +1,4 @@
+import {VOICE,PACE,VERSE_PACE} from '../guide.js';
 // Shared helpers. The Sarvam key stays on the server.
 const BASE=process.env.SARVAM_BASE||'https://api.sarvam.ai';
 export const json=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{'content-type':'application/json','cache-control':'no-store'}});
@@ -7,7 +8,7 @@ export async function sarvam(path,body,form){
   const r=await fetch(BASE+path,{method:'POST',signal:AbortSignal.timeout(57000),
     headers:{'api-subscription-key':process.env.SARVAM_API_KEY,...(form?{}:{'content-type':'application/json'})},
     body:form||JSON.stringify(body)});
-  if(!r.ok){console.error(path,r.status,(await r.text()).slice(0,400));throw Object.assign(new Error(r.status===403||r.status===401?'Sarvam did not accept the API key':r.status===429?'Sarvam is out of credits or busy':r.status===400||r.status===422?'Sarvam rejected the request (check the voice name)':'Sarvam returned '+r.status),{status:502});}
+  if(!r.ok){const why=(await r.text()).slice(0,400);console.error(path,r.status,why);throw Object.assign(new Error(r.status===403||r.status===401?'Sarvam did not accept the API key':r.status===402||(r.status===429&&/insufficient_quota/.test(why))?'Sarvam credits have run out, please top up':r.status===429?'Sarvam is busy, please try again in a minute':r.status===400||r.status===422?'Sarvam rejected the request (check the voice name)':'Sarvam returned '+r.status),{status:502});}
   return r.json();
 }
 
@@ -23,8 +24,8 @@ export function guard(req){
 }
 export const fail=e=>json({error:e.message},e.status||500);
 
-export async function voice(text,lang,speaker,pace){
-  const sa=lang==='sa',v3=!speaker.includes('_');
-  const r=await sarvam('/text-to-speech',{text,language_code:sa?'hi-IN':lang,model:v3?'bulbul:v3':'bulbul:v4-flash',speaker,pace:sa?0.8:pace,output_audio_codec:'mp3'});
+export async function voice(text,lang){
+  const sa=lang==='sa';
+  const r=await sarvam('/text-to-speech',{text,language_code:sa?'hi-IN':lang,model:'bulbul:v4-flash',speaker:VOICE,pace:sa?VERSE_PACE:PACE,output_audio_codec:'mp3'});
   return Buffer.from(r.audios[0],'base64');
 }
