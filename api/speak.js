@@ -2,7 +2,7 @@ import {voice,guard,json,fail} from './_sarvam.js';
 import {FIXED} from '../content.js';
 import {LANGS,VOICES,okVoice} from '../guide.js';
 const mp3=(b,cache)=>new Response(b,{headers:{'content-type':'audio/mpeg','cache-control':cache}});
-// Fixed mantras and verses: made once, then served from Vercel's cache to everyone.
+// Verses: made once, then served from Vercel's cache to everyone.
 // Change the v= number in index.html after you change a voice or a mantra.
 const pick=v=>okVoice(v)?v:Object.keys(VOICES)[0];
 export async function GET(req){

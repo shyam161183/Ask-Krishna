@@ -1,6 +1,6 @@
 # Sannidhi
 
-Krishna guide (voice or text, grounded in the Gita) and a daily puja with names and gotras. Voice, listening and the AI replies all run on one Sarvam key.
+Ask Krishna: tell him a problem by voice or text and hear an answer from the Gita. Built for phones. Voice, listening and the AI replies all run on one Sarvam key.
 
 ## Put it live
 1. Make a new **private** GitHub repo and upload everything in this folder, keeping the `api` folder as it is.
@@ -9,17 +9,17 @@ Krishna guide (voice or text, grounded in the Gita) and a daily puja with names 
 4. Deploy (or Redeploy if you added the key later).
 5. Open the link in Safari on your iPhone, allow the mic, then Share, Add to Home Screen.
 
-## Choosing the voice
-Open the app, tap Voice, pick one and tap Hear it. To use any other voice from Sarvam's catalogue, choose "Another Sarvam voice" and paste its ID. The same screen shows usage and an estimated cost for that device. Sarvam's own dashboard is the final word on credits. To change the default for everyone, move your favourite to the top of `VOICES` in `guide.js`.
+## Settings in the app
+The sliders icon at the top right opens Settings: Krishna's voice (tap play to hear each one), sample language, pace, who recites the verses, reply language and usage. To add or remove voices, edit `VOICES` and `VERSE_VOICES` in `guide.js`. The first voice in `VOICES` is the server's fallback.
 
 ## Languages
-Leave the menu on "My language" and Krishna replies in whatever you speak: Telugu, Hindi, English, Kannada or Tamil. You can switch mid-conversation.
+Leave "Krishna replies in" on "The language I speak" and Krishna replies in whatever you speak: Telugu, Hindi, English, Kannada or Tamil. You can switch mid-conversation.
 
 ## Optional setting
 - `DAILY_LIMIT`: requests per visitor per day, default 1000. It is a light brake that can reset, so keep auto top-up off in Sarvam until there is a login.
 
 ## Where things are
-- `content.js`: every verse, mantra and gotra. **Have a pandit check this file before launch.**
+- `content.js`: the 27 verses with meanings in five languages. **Have a pandit and native speakers check this before launch.**
 - `guide.js`: how the guide speaks, its limits, and the crisis reply in five languages. Have native speakers check those lines.
 - `krishna.js`: the animated Krishna and lip movement.
 - `api/`: the three server functions that talk to Sarvam (listen, ask, speak).

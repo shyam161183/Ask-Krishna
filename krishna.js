@@ -11,14 +11,14 @@ const ART=`<svg viewBox="0 0 440 480" preserveAspectRatio="xMidYMax meet" role="
 <linearGradient id="kb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb0de"/><stop offset="1" stop-color="#2b639c"/></linearGradient>
 <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ae"/><stop offset=".45" stop-color="#f4bd36"/><stop offset="1" stop-color="#b87211"/></linearGradient>
 <linearGradient id="ks" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ec9f13"/></linearGradient>
-<radialGradient id="kh"><stop offset="0" stop-color="#fff6d2"/><stop offset=".55" stop-color="#ffd566"/><stop offset="1" stop-color="#f3a51f"/></radialGradient>
-<radialGradient id="ko"><stop offset=".55" stop-color="#ffd566" stop-opacity=".5"/><stop offset="1" stop-color="#ffd566" stop-opacity="0"/></radialGradient>
+<radialGradient id="kh"><stop offset="0" stop-color="#fff3cf"/><stop offset=".6" stop-color="#f7d583"/><stop offset="1" stop-color="#e2ab45"/></radialGradient>
+<radialGradient id="ko"><stop offset=".55" stop-color="#f3c65a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd566" stop-opacity="0"/></radialGradient>
 <radialGradient id="kc"><stop offset="0" stop-color="#e2688f" stop-opacity=".28"/><stop offset="1" stop-color="#e2688f" stop-opacity="0"/></radialGradient>
 <linearGradient id="kl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8436a"/><stop offset="1" stop-color="#e56f8c"/></linearGradient>
 <clipPath id="km"><path id="kmc"/></clipPath>
 </defs>
 <circle id="kaura" cx="220" cy="214" r="236" fill="url(#ko)"/>
-<g id="kring">${petals(30,146,17,50,'#d9782a',.75)}${petals(30,142,12,35,'#ffd98a',.9)}</g>
+<g id="kring">${petals(36,152,8,24,'#e7b64a',.6)}</g>
 <circle cx="220" cy="214" r="152" fill="url(#kh)"/>
 <g id="kbody">
 <path d="M352 486L404 332" stroke="#7d3f0e" stroke-width="13" stroke-linecap="round"/><path d="M350 484L401 332" stroke="#e7a94d" stroke-width="6" stroke-linecap="round"/><path d="M372 424L378 406M384 390L390 372" stroke="#5a2b08" stroke-width="5" stroke-linecap="round"/>
