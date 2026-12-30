@@ -10,7 +10,7 @@ export async function POST(req){
     if(messages.at(-1)?.role!=='user') return json({error:'nothing to answer'},400);
     const guess=lang==='auto'?guessLang(messages.at(-1).content,heard):lang;
     if(!b.care&&looksRisky(messages.at(-1).content)) return json({risk:true,verse:'',lang:guess,reply:CARE[guess]});
-    const r=await sarvam('/v1/chat/completions',{model:'sarvam-105b',reasoning_effort:null,temperature:0.7,max_tokens:6000,
+    const r=await sarvam('/v1/chat/completions',{model:'sarvam-105b',reasoning_effort:null,temperature:0.7,max_tokens:2000,
       messages:[{role:'system',content:systemPrompt(lang,!!b.care,heard)},...messages],
       response_format:{type:'json_schema',json_schema:{name:'guidance',strict:true,schema:SCHEMA}}});
     return json({...finish(r.choices[0].message.content,lang,!!b.care,guess),tokens:r.usage?.total_tokens||0});
