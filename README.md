@@ -21,6 +21,7 @@ Leave "Krishna replies in" on "The language I speak" and Krishna replies in what
 ## Where things are
 - `content.js`: the 27 verses with meanings in five languages. **Have a pandit and native speakers check this before launch.**
 - `guide.js`: how the guide speaks, its limits, and the crisis reply in five languages. Have native speakers check those lines.
+- `puja.js`, `puja-data.js`, `idols/`: the Daily puja screen, its mantras, gotras and photo credits, and the temple photographs. Keep the credits, because the photo licences require them. It opens from the home screen or at `/#puja`. **Have a pandit check `puja-data.js`.**
 - `krishna.js`: the animated Krishna and lip movement.
 - `api/`: the three server functions that talk to Sarvam (listen, ask, speak).
 - `index.html`: the app. Raise `V` near the top of the script after changing a mantra or voice.

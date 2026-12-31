@@ -18,11 +18,11 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0
 #app{position:fixed;inset:0 0 auto;top:var(--y);height:var(--h);max-width:620px;margin:auto;display:grid;grid-template-rows:minmax(0,54fr) minmax(0,46fr) auto;background:linear-gradient(var(--bg),var(--deep))}
 #app.chat{grid-template-rows:minmax(0,38fr) minmax(0,62fr) auto}#app.kb{grid-template-rows:0 minmax(0,1fr) auto}#app.kb #stage{visibility:hidden}
 #stage{position:relative;clip-path:inset(-60px -300px 0)}#face{position:absolute;inset:calc(env(safe-area-inset-top) + 8px) 0 0}#face svg{width:100%;height:100%;display:block;overflow:visible}
-#stage::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(#06303500,#063035);pointer-events:none}
+#app:not(.chat) #face{top:calc(env(safe-area-inset-top) + 36px)}#stage::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(#06303500,#063035);pointer-events:none}
 #top{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;display:flex;align-items:center;justify-content:space-between;padding:4px 8px 0 20px}
-#fresh{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;background:#0f4a50cc;font-size:15px;font-weight:500}
+.pill{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;background:#0f4a50cc;font-size:15px;font-weight:500}
 </style></head><body>
-<div id="app"><section id="stage" aria-label="Sri Krishna"><div id="face"></div><header id="top"><h1>Sannidhi</h1><div style="display:flex;align-items:center;gap:4px;padding-right:8px"><button id="fresh" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-3.800 15.050L4 20l1-4A8 8 0 0 1 12 4z"/><path d="M12 9v6M9 12h6"/></svg>New chat</button><button class="ic" id="gear" hidden aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div></header></section>
+<div id="app"><section id="stage" aria-label="Sri Krishna"><div id="face"></div><header id="top"><h1>Sannidhi</h1><div style="display:flex;align-items:center;gap:4px;padding-right:8px"><button id="toPuja" class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18c-.6 4-4.500 6-9 6s-8.400-2-9-6z"/><path d="M12 11.500c-2.600-1.800-1.800-4.800 0-7.500 1.800 2.700 2.600 5.700 0 7.500z"/></svg>Daily puja</button><button id="fresh" class="pill" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-3.800 15.050L4 20l1-4A8 8 0 0 1 12 4z"/><path d="M12 9v6M9 12h6"/></svg>New chat</button><button class="ic" id="gear" hidden aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div></header></section>
 <style>
 #log{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 22px 18px;position:relative}
 #hello{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}#hello>p{max-width:34ch;text-wrap:balance;color:var(--soft)}
@@ -146,7 +146,7 @@ async function dictate(auto){const d=cap.dictation;if(!d)throw new Error('In thi
   dEnd=null;stopRec=null;const t=$('q').value.trim();$('q').value='';return t}
 /* ---------- the conversation ---------- */
 // Settings show only at the site address with #owner on the end. Everyone else gets the defaults.
-const owner=location.hash==='#owner';$('gear').hidden=!owner;addEventListener('hashchange',()=>location.reload());
+const owner=location.hash==='#owner';$('gear').hidden=!owner;addEventListener('hashchange',()=>{if(location.hash==='#owner'!==owner&&location.hash!=='#puja')location.reload()});
 let byVoice=owner?store.get('byVoice',true):true,want=owner?store.get('lang2','auto'):'auto',busy=false,talking=false,care=false;const msgs=[];
 for(const t of ['My hard work goes unnoticed','నా పిల్లల భవిష్యత్తు గురించి ఆందోళనగా ఉంది','पिताजी से कड़वी बात कह दी, अब पछतावा है'])$('chips').append(Object.assign(el('button','',t),{onclick:()=>ask(t)}));
 const limit='Today\'s limit is reached. Please come back tomorrow.';
@@ -163,14 +163,14 @@ const grow=()=>{$('q').style.height='48px';$('q').style.height=Math.min(130,$('q
 function sendTyped(){const t=$('q').value.trim();if(!t||busy)return;$('q').value='';grow();typing(false);ask(t)}
 $('send').onclick=sendTyped;$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendTyped()}};
 $('up').hidden=!hosted;$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;typing(false);try{const t=await transcribe(await f.arrayBuffer());status();mic('idle');face.mode('idle');t?await ask(t):status('I could not hear any words in that voice note.')}catch(x){mic('idle');face.mode('idle');status(x.message==='daily limit reached'?limit:'That voice note could not be read. Try recording here instead.')}};
-$('fresh').onclick=()=>{if(busy)return;endTalk();dropRec();hush();msgs.length=0;care=false;for(const e of [...$('log').children])if(e!==$('hello'))e.remove();$('hello').hidden=false;$('app').classList.remove('chat');$('fresh').hidden=true;status()};
+$('fresh').onclick=()=>{if(busy)return;endTalk();dropRec();hush();msgs.length=0;care=false;for(const e of [...$('log').children])if(e!==$('hello'))e.remove();$('hello').hidden=false;$('app').classList.remove('chat');$('fresh').hidden=true;$('toPuja').hidden=false;status()};
 async function think(lang,heard){const last=msgs.at(-1).content,guess=lang==='auto'?guessLang(last,heard):lang;
   if(!care&&looksRisky(last))return{risk:true,verse:'',lang:guess,reply:CARE[guess]};
   if(hosted){const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang,heard,care,messages:msgs.slice(-9)})}),j=await r.json();if(!r.ok)throw new Error(j.error);return j}
   const s=cap.sample||(cap.sample=await window.claude.use('sample'));if(!s)throw new Error('no sample');
   const h=msgs.slice(-9).map(m=>`${m.role==='user'?'PERSON':'GUIDE'}: ${m.content}`).join('\n\n');
   return finish((await s(`${systemPrompt(lang,care,heard)}\n\nConversation so far:\n${h}\n\nWrite the guide's next answer as JSON.`,{cache:false})).text,lang,care,guess)}
-async function ask(t){if(busy)return;busy=true;hush();$('hello').hidden=true;$('fresh').hidden=false;$('app').classList.add('chat');$('log').append(el('div','me',t));msgs.push({role:'user',content:t});const h=heard;heard='';let me=run;face.mode('thinking');mic('think');status('Krishna is reflecting');
+async function ask(t){if(busy)return;busy=true;hush();$('hello').hidden=true;$('fresh').hidden=false;$('app').classList.add('chat');$('toPuja').hidden=true;$('log').append(el('div','me',t));msgs.push({role:'user',content:t});const h=heard;heard='';let me=run;face.mode('thinking');mic('think');status('Krishna is reflecting');
   const L=$('log'),box=el('div','him'),to=(y)=>L.scrollTo({top:y,behavior:still?'auto':'smooth'});L.append(box);L.scrollTop=1e9;
   try{const a=await think(want,h),lang=a.lang||'en';if(a.risk)care=true;msgs.push({role:'assistant',content:a.reply});const parts=pieces(a.reply),said=el('p');parts.forEach(p=>said.append(el('span','',p)));box.append(said);if(a.tokens)use('tok',a.tokens);
     if(a.risk){const c=el('div','care');for(const [n,l] of [['14416','Call Tele-MANAS 14416'],['112','Emergency 112']]){const x=el('a','',l);x.href='tel:'+n;c.append(x)}box.append(c)}
@@ -179,6 +179,12 @@ async function ask(t){if(busy)return;busy=true;hush();$('hello').hidden=true;$('
     if((byVoice||talking)&&me===run){const light=i=>{said.classList.toggle('reading',i>=0);[...said.children].forEach((x,j)=>x.classList.toggle('now',i===j));const x=said.children[i];if(i>0&&x)to(x.offsetTop-16)};
       const full=await say({text:a.reply,lang,parts,onPart:light});light(-1);if(voiceErr){endTalk();status('The voice could not play: '+voiceErr+'.')}else if(full&&v&&!talking&&!stopRec){to(box.querySelector('.verse').offsetTop-12);await say({k:'bg-'+a.verse,text:v.sa})}}
   }catch(e){busy=false;mic('idle');face.mode('idle');msgs.pop();endTalk();status();box.append(el('p','',e.message==='daily limit reached'?limit:'I could not answer just now'+(hosted?' ('+e.message+')':'')+'. Tap Type to send your words again.'));if(!$('q').value)$('q').value=t}}
+/* ---------- daily puja: a separate screen, loaded only when someone opens it ---------- */
+let puja=null;
+$('toPuja').onclick=async()=>{if(busy)return;endTalk();dropRec();hush();$('toPuja').disabled=true;
+  try{puja??=(await import('./puja.js')).setup({el,store,hosted,cap,player,audio,clip,synth,awake,session,still,hush,use});puja.open();$('app').inert=true}catch(e){status('The puja could not open. Please try again.')}$('toPuja').disabled=false};
+addEventListener('pujaclosed',()=>{$('app').inert=false;$('toPuja').focus()});
+if(location.hash==='#puja')$('toPuja').click();
 /* ---------- settings ---------- */
 function seg(id,opts,val,on){for(const [v,l] of opts){const x=el('label','',l),i=el('input');i.type='radio';i.name=id;i.value=v;i.id=id+'-'+v;i.checked=String(v)===String(val);i.onchange=()=>on(v);x.append(i);$(id).append(x)}}
 const names=Object.entries(LANGS).map(([k,v])=>[k,v[0]]);
