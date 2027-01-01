@@ -12,8 +12,8 @@ export async function sarvam(path,body,form){
   return r.json();
 }
 
-// A light brake on misuse: per visitor, per day, per server instance.
-// It resets when Vercel recycles the instance, so also keep Sarvam auto top-up OFF.
+// A light brake on misuse: per connection, per day, per server instance. It resets when Vercel recycles the instance.
+// The real limits are in _db.js, once the database is connected.
 const seen=new Map(), LIMIT=+process.env.DAILY_LIMIT||1000;
 export function guard(req){
   const o=req.headers.get('origin'),h=req.headers.get('x-forwarded-host')||req.headers.get('host');
@@ -22,7 +22,7 @@ export function guard(req){
   const n=(seen.get(k)||0)+1; if(seen.size>5000) seen.clear(); seen.set(k,n);
   return n>LIMIT?json({error:'daily limit reached'},429):null;
 }
-export const fail=e=>json({error:e.message},e.status||500);
+export const fail=e=>{if(!e.status)console.error(e);return json({error:e.status?e.message:'something went wrong, please try again',...(e.gate?{gate:e.gate}:{})},e.status||500)};
 
 export async function voice(text,lang){
   const sa=lang==='sa';

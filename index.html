@@ -15,17 +15,18 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}.small{font-size:14px;line-height:1.5;color:var(--soft)}
 .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#app{position:fixed;inset:0 0 auto;top:var(--y);height:var(--h);max-width:620px;margin:auto;display:grid;grid-template-rows:minmax(0,54fr) minmax(0,46fr) auto;background:linear-gradient(var(--bg),var(--deep))}
+#app{position:fixed;inset:0 0 auto;top:var(--y);height:var(--h);max-width:620px;margin:auto;display:grid;grid-template-rows:minmax(0,61fr) minmax(0,39fr) auto;background:linear-gradient(var(--bg),var(--deep))}
 #app.chat{grid-template-rows:minmax(0,38fr) minmax(0,62fr) auto}#app.kb{grid-template-rows:0 minmax(0,1fr) auto}#app.kb #stage{visibility:hidden}
 #stage{position:relative;clip-path:inset(-60px -300px 0)}#face{position:absolute;inset:calc(env(safe-area-inset-top) + 8px) 0 0}#face svg{width:100%;height:100%;display:block;overflow:visible}
-#app:not(.chat) #face{top:calc(env(safe-area-inset-top) + 36px)}#stage::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(#06303500,#063035);pointer-events:none}
-#top{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 8px 0 20px}
+#app:not(.chat) #face{top:calc(env(safe-area-inset-top) + 76px)}#stage::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(#06303500,#063035);pointer-events:none}
+#top{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;display:flex;align-items:center;justify-content:space-between;padding:24px 8px 0 20px}
 .pill{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;background:#0f4a50cc;font-size:15px;font-weight:500}
 </style></head><body>
 <div id="app"><section id="stage" aria-label="Sri Krishna"><div id="face"></div><header id="top"><h1>Sannidhi</h1><div style="display:flex;align-items:center;gap:4px;padding-right:8px"><button id="toPuja" class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18c-.6 4-4.500 6-9 6s-8.400-2-9-6z"/><path d="M12 11.500c-2.600-1.800-1.800-4.800 0-7.500 1.800 2.700 2.600 5.700 0 7.500z"/></svg>Daily puja</button><button id="fresh" class="pill" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-3.800 15.050L4 20l1-4A8 8 0 0 1 12 4z"/><path d="M12 9v6M9 12h6"/></svg>New chat</button><button class="ic" id="gear" hidden aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div></header></section>
 <style>
 #log{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 22px 18px;position:relative}
 #hello{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}#hello>p{max-width:34ch;text-wrap:balance;color:var(--soft)}
+#about{min-height:44px;padding:0 20px;margin-bottom:-14px;opacity:.75}#info p{margin-top:12px;font-size:16px}#info .small{font-size:14px;margin-top:8px;overflow-wrap:anywhere}#info a{color:inherit}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.acts .pill{padding:0 18px;text-decoration:none}
 #chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;align-self:stretch;margin:4px -22px 0;padding:2px 22px;scrollbar-width:none}#chips::-webkit-scrollbar{display:none}
 #chips button{flex:none;scroll-snap-align:center;background:var(--lift);border-radius:24px;padding:11px 18px;min-height:46px;font-size:16px}
 .me{background:var(--lift);border-radius:20px 20px 4px 20px;padding:10px 16px;margin:14px 0 14px auto;width:fit-content;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -34,7 +35,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0
 .verse button{margin-top:10px;min-height:46px;padding:0 20px;border-radius:24px;border:1.500px solid var(--gold);color:var(--gold);font-weight:500}
 .care{display:grid;gap:10px;margin-top:16px}.care a{background:var(--ink);color:var(--deep);border-radius:28px;padding:14px;text-align:center;font-weight:600;text-decoration:none}
 </style>
-<main id="log"><div id="hello"><h2>What is on your mind?</h2><p>Speak in Telugu, Hindi, English, Kannada or Tamil.</p><div id="chips"></div><p class="small">An AI portrayal based on the Gita. Not a doctor or counsellor. Your conversation is not saved.</p></div></main>
+<main id="log"><div id="hello"><h2>What is on your mind?</h2><p>Speak in Telugu, Hindi, English, Kannada or Tamil.</p><div id="chips"></div><button id="about" class="small">About</button></div></main>
 <style>
 #bar{padding:4px 18px max(12px,env(safe-area-inset-bottom));text-align:center}#status{min-height:24px;font-size:15px;line-height:1.5;color:var(--gold)}
 #talkrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;margin-top:4px}
@@ -58,11 +59,11 @@ dialog header{display:flex;justify-content:space-between;align-items:center}dial
 </style>
 <dialog id="set" aria-labelledby="sett"><header><h2 id="sett">Settings</h2><button class="ic" id="close" aria-label="Close settings"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
 <h3>Krishna replies in</h3><div class="seg" id="lang"></div><h3>Reply as</h3><div class="seg" id="as"></div><h3>Usage</h3><p id="use" class="small"></p></dialog>
+<dialog id="info" aria-labelledby="infot"><header><h2 id="infot">About Sannidhi</h2><button class="ic" id="infox" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><p>Krishna here is an AI portrayal inspired by the Bhagavad Gita. It is not a doctor or counsellor.</p><p>Sannidhi keeps your conversation only if you agree to it. Your words and voice are sent to Sarvam AI to be answered and spoken, and Sarvam may keep them under its own policy.</p><div id="acct"></div><h3>Idol photographs</h3><div id="cred"></div></dialog>
 <script type="module">
 import {VERSES} from './content.js';
-import {LANGS,systemPrompt,finish,looksRisky,CARE,guessLang} from './guide.js';
+import {LANGS,systemPrompt,finish,looksRisky,CARE,guessLang,pieces,AUDIO_V as V} from './guide.js';
 import {mount,lipTrack,guessLips} from './krishna.js';
-const V=3; // raise this after changing a verse or a voice, so old audio is not reused
 const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sannidhi.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sannidhi.'+k,JSON.stringify(v))}catch{}}};
@@ -75,6 +76,22 @@ vv?.addEventListener('resize',fit);vv?.addEventListener('scroll',fit);addEventLi
 const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
 let lock=null;const awake=async v=>{try{if(v&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!v&&lock){lock.release();lock=null}}catch{}};
 const mic=s=>{$('mic').dataset.s=s;for(const i of $('mic').children)i.classList.toggle('on',i.dataset.i===s);$('mic').setAttribute('aria-label',{idle:'Speak to Krishna',hear:'Send what you said',think:'Krishna is reflecting',speak:'Stop Krishna'}[s]);$('mic').disabled=s==='think'};
+/* ---------- account: login and daily limits, only on the live site with a database ---------- */
+let user=null;const mustLogin=()=>!!user?.on&&!user.in&&user.left.voice<=0,spent=()=>!!user?.in&&user.left.voice+user.left.text<=0;
+const fault=(j,r)=>Object.assign(new Error(j.error||'no answer'),{gate:j.gate,status:r.status});
+const whoami=async()=>{if(!hosted)return;try{const r=await fetch('/api/login',{cache:'no-store'});if(r.ok)user=await r.json()}catch{}drawAccount()};
+// Asked once, before the first question, and only if saving is switched on. Closing the sheet means no for now.
+let later=false;const mustChoose=()=>!!user?.on&&user.save?.on&&user.save.yes===null&&!later;
+async function choose(then){const yes=await (await import('./account.js')).askConsent(user.save);if(yes===null)later=true;else try{user=await saved({do:'consent',yes});drawAccount()}catch{later=true}then?.()}
+const saved=async o=>{const r=await fetch('/api/saved',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}),j=await r.json();if(!r.ok)throw fault(j,r);return j};
+async function signIn(then,o){const a=await (await import('./account.js')).signIn(o);if(!a)return false;user=a;drawAccount();status('You are logged in.');then?.();return true}
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function drawAccount(){const b=$('acct');b.replaceChildren();if(!user?.on)return;const btn=(t,f)=>{const x=el('button','pill',t);x.onclick=f;return x},row=el('div','acts');
+  if(user.in){b.append(el('h3','','Your account'),el('p','',`Logged in as ${user.phone}. Left today: ${plural(user.left.voice,'spoken answer')}, ${plural(user.left.text,'written answer')} and ${plural(user.left.puja,'puja')}.`));
+    row.append(btn('Log out',async()=>{await post({do:'logout'})}));if(user.admin){const a=el('a','pill','Owner page');a.href='/admin.html';row.append(a)}else{let sure=false;const d=btn('Delete my account',async()=>{if(!sure){sure=true;d.textContent='Tap again to delete';return}await post({do:'delete'})});row.append(d)}}
+  else{b.append(el('h3','','Your account'),el('p','',`${plural(user.left.voice,'free answer')} left before you log in.`));row.append(btn('Log in',()=>{$('info').close();signIn(null,{title:'Log in',why:'Get fresh answers every day, free, with your mobile number.'})}))}b.append(row);
+  if(user.save?.on){const yes=user.save.yes===true,r=el('div','acts');b.append(el('h3','','Saved conversations'),el('p','',yes?`Your conversations${user.save.voice?' and recordings':''} are saved for up to ${user.save.days} days.`:'Your conversations are not saved.'));let sure=false;const x=btn(yes?'Stop saving and delete them':'Allow saving',async()=>{if(!yes){$('info').close();later=false;return choose()}if(!sure){sure=true;x.textContent='Tap again to delete';return}try{user=await saved({do:'consent',yes:false});chat='';drawAccount()}catch{$('info').close();status('That did not go through. Please try again.')}});r.append(x);b.append(r)}}
+const post=async o=>{try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});if(!r.ok)throw 0;$('fresh').click()}catch{status('That did not go through. Please try again.')}$('info').close();await whoami()};
 /* ---------- sound ---------- */
 let ac;const audio=()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
 // One audio element, unlocked on the first tap, so iPhone lets later replies play.
@@ -90,22 +107,20 @@ const use=(k,n)=>{const u=store.get('usage',{}),d=u[today()]??={};d[k]=(d[k]||0)
 const rupees=d=>(d.v4||0)*.002+(d.v3||0)*.003+(d.sec||0)*.49/60;
 function drawUse(){const u=store.get('usage',{}),d=u[today()]||{},all=Object.values(u).reduce((s,x)=>s+rupees(x),0),c=(d.v4||0)+(d.v3||0);$('use').textContent=hosted?`Today: ${c.toLocaleString('en-IN')} characters spoken, ${Math.round((d.sec||0)/6)/10} min listened, ${(d.tok||0).toLocaleString('en-IN')} AI tokens. Voice and listening: about \u20b9${rupees(d).toFixed(2)} today, \u20b9${all.toFixed(2)} in total on this device.`:'Usage appears here once the app is live with your Sarvam key.'}
 const kept=new Map();
-async function clip({k,text,lang}){if(kept.has(k))return kept.get(k);
-  const r=k?await fetch(`/api/speak?k=${k}&v=${V}`):await fetch('/api/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,lang})});
+async function clip({k,text,lang,ticket,sig}){if(kept.has(k))return kept.get(k);
+  const r=k?await fetch(`/api/speak?k=${k}&v=${V}`):await fetch('/api/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,lang,ticket,sig})});
   if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'the voice did not respond');
   if(r.headers.get('x-vercel-cache')!=='HIT')use('v4',text.length);
   const b=await r.arrayBuffer(),url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));let lips=guessLips();try{lips=lipTrack(await audio().decodeAudioData(b.slice(0)))}catch{}
   const c={url,lips,keep:!!k};if(k)kept.set(k,c);return c}
-// Cuts a long reply at sentence ends. The first piece is short, so the voice starts sooner.
-function pieces(t){const out=[];let cur='';for(const s of t.match(/[^.!?।॥\n]+(?:[.!?।॥]+["'”’]?\s*|\n+|$)|\n+/g)||[t]){if(cur.trim()&&(cur+s).length>(out.length?420:170)){out.push(cur);cur=''}cur+=s;while(cur.length>2000){out.push(cur.slice(0,2000));cur=cur.slice(2000)}}if(cur.trim())out.push(cur);return out}
 let voiceErr='';
 // Speaks a verse ({k,text}) or any text ({text,lang}).
-async function say({k,text,lang='sa',parts,onPart}){
+async function say({k,text,lang='sa',parts,onPart,ticket,sigs}){
   hush();voiceErr='';session('playback');const me=run,ok=()=>me===run,list=k?[text]:parts||pieces(text);let played=false;
   const talkOn=l=>{face.mode('speaking');face.lips(l);mic('speak');awake(true)};
   if(hosted) try{
-    const get=t=>{const p=clip({k,text:t,lang});p.catch(()=>{});return p};let next=get(list[0]);
-    for(let i=0;i<list.length;i++){const c=await next;if(!ok())return false;next=i+1<list.length?get(list[i+1]):null;
+    const get=i=>{const p=clip({k,text:list[i],lang,ticket,sig:sigs?.[i]});p.catch(()=>{});return p};let next=get(0);
+    for(let i=0;i<list.length;i++){const c=await next;if(!ok())return false;next=i+1<list.length?get(i+1):null;
       await new Promise((res,rej)=>{ender=res;player.onended=res;player.onerror=()=>rej(new Error('this browser could not play the audio'));player.src=c.url;talkOn(()=>player.paused?{o:0,w:0}:c.lips(player.currentTime));onPart?.(i);player.play().catch(e=>ok()&&rej(e.name==='NotAllowedError'?new Error('tap Hear again to allow sound'):e))});
       if(!c.keep)URL.revokeObjectURL(c.url);if(!ok())return false}
     played=true}catch(e){voiceErr=e.message||'the voice did not respond'}
@@ -122,8 +137,8 @@ const status=(t='')=>$('status').textContent=t;
 async function toWavParts(buf){const d=await audio().decodeAudioData(buf),R=16000,sec=Math.min(d.duration,300),o=new OfflineAudioContext(1,Math.max(1,Math.ceil(sec*R)),R),s=o.createBufferSource();s.buffer=d;s.connect(o.destination);s.start();const x=(await o.startRendering()).getChannelData(0),out=[];
   for(let i=0;i<x.length;i+=28*R){const p=x.subarray(i,i+28*R);if(p.length<R*.3)continue;const b=new ArrayBuffer(44+p.length*2),v=new DataView(b);head(v,p.length,R);for(let j=0;j<p.length;j++)v.setInt16(44+j*2,Math.max(-1,Math.min(1,p[j]))*32767,true);out.push(b)}return out}
 async function transcribe(buf){status('Understanding what you said...');face.mode('thinking');mic('think');const parts=await toWavParts(buf);if(!parts.length)return'';use('sec',parts.reduce((s,b)=>s+(b.byteLength-44)/32000,0));
-  const t=await Promise.all(parts.map(async b=>{const r=await fetch('/api/listen',{method:'POST',headers:{'content-type':'audio/wav'},body:b});const j=await r.json();if(!r.ok)throw new Error(j.error);return j}));heard=t.reduce((a,b)=>b.text.length>a.text.length?b:a).lang;return t.map(x=>x.text).join(' ').trim()}
-let stopRec=null,heard='',drop=false;
+  const t=await Promise.all(parts.map(async b=>{const r=await fetch('/api/listen'+(care?'?care=1':''),{method:'POST',headers:{'content-type':'audio/wav'},body:b});const j=await r.json();if(!r.ok)throw fault(j,r);return j}));vids=t.map(x=>x.vid).filter(Boolean);heard=t.reduce((a,b)=>b.text.length>a.text.length?b:a).lang;return t.map(x=>x.text).join(' ').trim()}
+let stopRec=null,heard='',drop=false,vids=[],chat='';
 const dropRec=()=>{if(stopRec){drop=true;stopRec()}}; // throw the recording away, unsent
 // Records until stopRec(), or with auto until the person has gone quiet.
 async function record(auto){
@@ -150,46 +165,54 @@ const owner=location.hash==='#owner';$('gear').hidden=!owner;addEventListener('h
 let byVoice=owner?store.get('byVoice',true):true,want=owner?store.get('lang2','auto'):'auto',busy=false,talking=false,care=false;const msgs=[];
 for(const t of ['My hard work goes unnoticed','నా పిల్లల భవిష్యత్తు గురించి ఆందోళనగా ఉంది','पिताजी से कड़वी बात कह दी, अब पछतावा है'])$('chips').append(Object.assign(el('button','',t),{onclick:()=>ask(t)}));
 const limit='Today\'s limit is reached. Please come back tomorrow.';
-const micFault=e=>status(e.name==='NotAllowedError'||e.code==='not_granted'?'The mic is blocked. Allow it for this site in your browser settings, or tap Type.':e.message?.startsWith('In this')?e.message:e.message==='daily limit reached'?limit:/Sarvam|SARVAM/.test(e.message)?e.message+'.':'The recording did not go through. Please try again.');
+const unsafe=' If you feel unsafe right now, call 14416.',doneToday='Krishna has given you all of today\'s answers. Please come back tomorrow.'+unsafe;
+const micFault=e=>e.gate==='login'?(status(),signIn()):e.gate?status(e.message+unsafe):status(e.name==='NotAllowedError'||e.code==='not_granted'?'The mic is blocked. Allow it for this site in your browser settings, or tap Type.':e.message?.startsWith('In this')?e.message:e.message==='daily limit reached'?limit:/Sarvam|SARVAM/.test(e.message)?e.message+'.':'The recording did not go through. Please try again.');
 const hearOn=t=>{hush();mic('hear');face.mode('listening');status(t)},hearOff=()=>{if($('mic').dataset.s!=='think')mic('idle');face.mode('idle')};
-$('mic').onclick=async()=>{const s=$('mic').dataset.s;if(stopRec)return stopRec();if(s==='speak'){endTalk();return hush()}if(busy||s!=='idle')return;
+$('mic').onclick=async()=>{const s=$('mic').dataset.s;if(stopRec)return stopRec();if(s==='speak'){endTalk();return hush()}if(busy||s!=='idle')return;if(mustLogin())return signIn();if(spent())return status(doneToday);if(mustChoose())return choose(()=>$('mic').click());
   hearOn('Listening. Tap again when you are done.');try{const t=await record(false);hearOff();status();mic('idle');if(drop)return;if(t)await ask(t);else status('I did not catch that. Please try once more.')}catch(e){stopRec=null;mic('idle');face.mode('idle');micFault(e)}};
 const endTalk=()=>{if(!talking)return;talking=false;$('talk').setAttribute('aria-pressed',false);$('talkT').textContent='Converse';dropRec();hush();if(!busy)mic('idle');status()};
-$('talk').onclick=async()=>{if(talking)return endTalk();if(busy||stopRec||$('mic').dataset.s==='think')return;talking=true;$('talk').setAttribute('aria-pressed',true);$('talkT').textContent='End';
+$('talk').onclick=async()=>{if(talking)return endTalk();if(busy||stopRec||$('mic').dataset.s==='think')return;if(mustLogin())return signIn();if(spent())return status(doneToday);if(mustChoose())return choose(()=>$('talk').click());talking=true;$('talk').setAttribute('aria-pressed',true);$('talkT').textContent='End';
   try{while(talking){hearOn('Listening. Just pause when you are done.');const t=await record(true);mic('idle');face.mode('idle');if(!talking||drop)break;status();if(!t){endTalk();status('Paused. Tap Converse to go on.');break}await ask(t)}}catch(e){endTalk();stopRec=null;mic('idle');micFault(e)}};
 const typing=v=>{$('type').hidden=!v;$('talkrow').hidden=v;if(v)$('q').focus();else $('q').blur();setTimeout(fit,80)};
 $('typeIt').onclick=()=>{endTalk();dropRec();typing(true)};$('back').onclick=()=>typing(false);
 const grow=()=>{$('q').style.height='48px';$('q').style.height=Math.min(130,$('q').scrollHeight)+'px'};$('q').oninput=grow;
 function sendTyped(){const t=$('q').value.trim();if(!t||busy)return;$('q').value='';grow();typing(false);ask(t)}
 $('send').onclick=sendTyped;$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendTyped()}};
-$('up').hidden=!hosted;$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;typing(false);try{const t=await transcribe(await f.arrayBuffer());status();mic('idle');face.mode('idle');t?await ask(t):status('I could not hear any words in that voice note.')}catch(x){mic('idle');face.mode('idle');status(x.message==='daily limit reached'?limit:'That voice note could not be read. Try recording here instead.')}};
-$('fresh').onclick=()=>{if(busy)return;endTalk();dropRec();hush();msgs.length=0;care=false;for(const e of [...$('log').children])if(e!==$('hello'))e.remove();$('hello').hidden=false;$('app').classList.remove('chat');$('fresh').hidden=true;$('toPuja').hidden=false;status()};
-async function think(lang,heard){const last=msgs.at(-1).content,guess=lang==='auto'?guessLang(last,heard):lang;
+$('up').hidden=!hosted;$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;typing(false);try{const t=await transcribe(await f.arrayBuffer());status();mic('idle');face.mode('idle');t?await ask(t):status('I could not hear any words in that voice note.')}catch(x){mic('idle');face.mode('idle');if(x.gate)return micFault(x);status(x.message==='daily limit reached'?limit:'That voice note could not be read. Try recording here instead.')}};
+$('fresh').onclick=()=>{if(busy)return;endTalk();dropRec();hush();msgs.length=0;care=false;chat='';vids=[];for(const e of [...$('log').children])if(e!==$('hello'))e.remove();$('hello').hidden=false;$('app').classList.remove('chat');$('fresh').hidden=true;$('toPuja').hidden=false;status()};
+async function think(lang,heard,voices){const last=msgs.at(-1).content,guess=lang==='auto'?guessLang(last,heard):lang;
+  if(!care&&looksRisky(last)){if(user?.save?.yes&&(chat||voices?.length))saved({do:'drop',chat,voices}).catch(()=>{});chat=''}
   if(!care&&looksRisky(last))return{risk:true,verse:'',lang:guess,reply:CARE[guess]};
-  if(hosted){const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang,heard,care,messages:msgs.slice(-9)})}),j=await r.json();if(!r.ok)throw new Error(j.error);return j}
+  if(hosted){const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang,heard,care,voice:byVoice||talking,chat,voices,messages:msgs.slice(-9)})}),j=await r.json();if(!r.ok)throw fault(j,r);chat=j.risk?'':j.chat||'';if(j.me){user=j.me;drawAccount()}return j}
   const s=cap.sample||(cap.sample=await window.claude.use('sample'));if(!s)throw new Error('no sample');
   const h=msgs.slice(-9).map(m=>`${m.role==='user'?'PERSON':'GUIDE'}: ${m.content}`).join('\n\n');
   return finish((await s(`${systemPrompt(lang,care,heard)}\n\nConversation so far:\n${h}\n\nWrite the guide's next answer as JSON.`,{cache:false})).text,lang,care,guess)}
-async function ask(t){if(busy)return;busy=true;hush();$('hello').hidden=true;$('fresh').hidden=false;$('app').classList.add('chat');$('toPuja').hidden=true;$('log').append(el('div','me',t));msgs.push({role:'user',content:t});const h=heard;heard='';let me=run;face.mode('thinking');mic('think');status('Krishna is reflecting');
+async function ask(t){if(busy)return;if(mustLogin()&&!care&&!looksRisky(t))return signIn(()=>ask(t));if(mustChoose()&&!care&&!looksRisky(t))return choose(()=>ask(t));busy=true;hush();$('hello').hidden=true;$('fresh').hidden=false;$('app').classList.add('chat');$('toPuja').hidden=true;$('log').append(el('div','me',t));msgs.push({role:'user',content:t});const h=heard,vs=vids;heard='';vids=[];let me=run;face.mode('thinking');mic('think');status('Krishna is reflecting');
   const L=$('log'),box=el('div','him'),to=(y)=>L.scrollTo({top:y,behavior:still?'auto':'smooth'});L.append(box);L.scrollTop=1e9;
-  try{const a=await think(want,h),lang=a.lang||'en';if(a.risk)care=true;msgs.push({role:'assistant',content:a.reply});const parts=pieces(a.reply),said=el('p');parts.forEach(p=>said.append(el('span','',p)));box.append(said);if(a.tokens)use('tok',a.tokens);
+  try{const a=await think(want,h,vs),lang=a.lang||'en';if(a.risk)care=true;msgs.push({role:'assistant',content:a.reply});const parts=pieces(a.reply),said=el('p');parts.forEach(p=>said.append(el('span','',p)));box.append(said);if(a.tokens)use('tok',a.tokens);
     if(a.risk){const c=el('div','care');for(const [n,l] of [['14416','Call Tele-MANAS 14416'],['112','Emergency 112']]){const x=el('a','',l);x.href='tel:'+n;c.append(x)}box.append(c)}
     const v=VERSES[a.verse];if(v){const c=el('div','verse');c.append(el('p','sa',v.sa),el('p','',v[lang]||v.en),el('p','small','Bhagavad Gita '+a.verse),Object.assign(el('button','','Hear the verse'),{onclick:async()=>{if(talking||stopRec||busy)return;await say({k:'bg-'+a.verse,text:v.sa});if(voiceErr)status('No voice: '+voiceErr+'.')}}));box.append(c)}
     to(box.offsetTop-12);busy=false;mic('idle');status();if(me===run)face.mode('idle');
-    if((byVoice||talking)&&me===run){const light=i=>{said.classList.toggle('reading',i>=0);[...said.children].forEach((x,j)=>x.classList.toggle('now',i===j));const x=said.children[i];if(i>0&&x)to(x.offsetTop-16)};
-      const full=await say({text:a.reply,lang,parts,onPart:light});light(-1);if(voiceErr){endTalk();status('The voice could not play: '+voiceErr+'.')}else if(full&&v&&!talking&&!stopRec){to(box.querySelector('.verse').offsetTop-12);await say({k:'bg-'+a.verse,text:v.sa})}}
-  }catch(e){busy=false;mic('idle');face.mode('idle');msgs.pop();endTalk();status();box.append(el('p','',e.message==='daily limit reached'?limit:'I could not answer just now'+(hosted?' ('+e.message+')':'')+'. Tap Type to send your words again.'));if(!$('q').value)$('q').value=t}}
+    const canned=a.reply===CARE[lang],aloud=!user?.on||canned||!!a.ticket;
+    if(!aloud&&(byVoice||talking)&&me===run){endTalk();status(user.in&&!user.left.voice?'Today\'s spoken answers are complete. Krishna will reply in writing until tomorrow.':'Krishna is replying in writing for now.')}
+    if(aloud&&(byVoice||talking)&&me===run){const light=i=>{said.classList.toggle('reading',i>=0);[...said.children].forEach((x,j)=>x.classList.toggle('now',i===j));const x=said.children[i];if(i>0&&x)to(x.offsetTop-16)};
+      const full=await say(canned?{k:'care-'+lang,text:a.reply,lang}:{text:a.reply,lang,parts,onPart:light,ticket:a.ticket,sigs:a.sigs});light(-1);if(voiceErr){endTalk();status('The voice could not play: '+voiceErr+'.')}else if(full&&v&&!talking&&!stopRec){to(box.querySelector('.verse').offsetTop-12);await say({k:'bg-'+a.verse,text:v.sa})}}
+  }catch(e){busy=false;mic('idle');face.mode('idle');msgs.pop();endTalk();status();if(e.gate){const q=box.previousElementSibling;if(e.gate==='login'){box.remove();q?.remove();if(!msgs.length)$('fresh').click();return signIn(()=>ask(t))}box.append(el('p','',e.message),el('p','small',unsafe.trim()));L.scrollTop=1e9;return}box.append(el('p','',e.message==='daily limit reached'?limit:'I could not answer just now'+(hosted?' ('+e.message+')':'')+'. Tap Type to send your words again.'));if(!$('q').value)$('q').value=t}}
 /* ---------- daily puja: a separate screen, loaded only when someone opens it ---------- */
 let puja=null;
 $('toPuja').onclick=async()=>{if(busy)return;endTalk();dropRec();hush();$('toPuja').disabled=true;
-  try{puja??=(await import('./puja.js')).setup({el,store,hosted,cap,player,audio,clip,synth,awake,session,still,hush,use});puja.open();$('app').inert=true}catch(e){status('The puja could not open. Please try again.')}$('toPuja').disabled=false};
+  try{puja??=(await import('./puja.js')).setup({el,store,hosted,cap,player,audio,clip,synth,awake,session,still,hush,use,fault,signIn});puja.open();$('app').inert=true}catch(e){status('The puja could not open. Please try again.')}$('toPuja').disabled=false};
 addEventListener('pujaclosed',()=>{$('app').inert=false;$('toPuja').focus()});
 if(location.hash==='#puja')$('toPuja').click();
+/* ---------- about: AI note and photo credits (the photo licences require these to stay in the app) ---------- */
+$('about').onclick=async()=>{drawAccount();$('info').showModal();if($('cred').children.length)return;try{const {GODS,PHOTOS}=await import('./puja-data.js');for(const g in PHOTOS){const c=PHOTOS[g],p=el('p','small',`${GODS[g].name}: ${c.by}, `),a=el('a','','Wikimedia Commons'),l=el('a','',c.lic);a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(c.file.replaceAll(' ','_'));l.href=c.lic.startsWith('CC0')?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by-sa/'+c.lic.slice(-3)+'/';a.target=l.target='_blank';a.rel=l.rel='noopener';p.append(a,', ',l,'. Cropped and toned.');$('cred').append(p)}}catch{}};
+$('infox').onclick=()=>$('info').close();$('info').onclick=e=>{if(e.target===$('info'))$('info').close()};
 /* ---------- settings ---------- */
 function seg(id,opts,val,on){for(const [v,l] of opts){const x=el('label','',l),i=el('input');i.type='radio';i.name=id;i.value=v;i.id=id+'-'+v;i.checked=String(v)===String(val);i.onchange=()=>on(v);x.append(i);$(id).append(x)}}
 const names=Object.entries(LANGS).map(([k,v])=>[k,v[0]]);
 seg('lang',[['auto','The language I speak'],...names],want,v=>{want=v;store.set('lang2',v)});seg('as',[['true','Voice and text'],['false','Text only']],byVoice,v=>{byVoice=v==='true';store.set('byVoice',byVoice)});
 $('gear').onclick=()=>{endTalk();dropRec();if(!busy)hush();drawUse();$('set').showModal()};$('close').onclick=()=>$('set').close();$('set').addEventListener('close',()=>{if(!busy)hush()});$('set').onclick=e=>{if(e.target===$('set'))$('set').close()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){endTalk();dropRec()}});
+whoami();
 if(hosted){for(const [r,h] of [['manifest','/manifest.webmanifest'],['apple-touch-icon','/icon.png']]){const l=el('link');l.rel=r;l.href=h;document.head.append(l)}}
 </script></body></html>

@@ -60,5 +60,8 @@ export function finish(raw,want,care,guess='en'){
 
 
 // Krishna's one voice, for replies and verses, in every language. Any id from Sarvam's Bulbul v4 Flash list works.
-// After changing it, raise V near the top of the script in index.html.
+// After changing it, a verse or a mantra, raise AUDIO_V so old audio is not reused.
 export const VOICE='ratan_hi_latenight',PACE=1,VERSE_PACE=.9;
+export const AUDIO_V=3;
+// Cuts a long reply at sentence ends. The first piece is short, so the voice starts sooner.
+export function pieces(t){const out=[];let cur='';for(const s of t.match(/[^.!?।॥\n]+(?:[.!?।॥]+["'”’]?\s*|\n+|$)|\n+/g)||[t]){if(cur.trim()&&(cur+s).length>(out.length?420:170)){out.push(cur);cur=''}cur+=s;while(cur.length>2000){out.push(cur.slice(0,2000));cur=cur.slice(2000)}}if(cur.trim())out.push(cur);return out}

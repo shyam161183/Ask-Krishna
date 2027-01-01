@@ -1,1 +1,1 @@
-{"name":"sannidhi","private":true,"type":"module","engines":{"node":"22.x"}}
+{"name":"sannidhi","private":true,"type":"module","engines":{"node":"22.x"},"dependencies":{"@neondatabase/serverless":"^1.0.0"}}
